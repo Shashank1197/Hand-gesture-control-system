@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { socket } from "../services/socket";
+import { fetchRecentEvents } from "../services/api";
 
 const useLiveGestures = () => {
   const [activeGesture, setActiveGesture] = useState("Waiting...");
@@ -8,6 +9,16 @@ const useLiveGestures = () => {
   const [systemStatus, setSystemStatus] = useState("disconnected");
 
   useEffect(() => {
+    fetchRecentEvents(50)
+      .then((events) => {
+        setLatestEvents(events);
+        if (events.length > 0) {
+          setActiveGesture(events[0].gesture);
+          setLiveCount(events.length);
+        }
+      })
+      .catch(() => {});
+
     socket.on("connect", () => setSystemStatus("connected"));
     socket.on("disconnect", () => setSystemStatus("disconnected"));
     socket.on("system:status", (payload) => setSystemStatus(payload.status));

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchStats } from "../services/api";
+import { socket } from "../services/socket";
 import useLiveGestures from "../hooks/useLiveGestures";
 import StatCard from "../components/StatCard";
 
@@ -9,6 +10,15 @@ const DashboardPage = () => {
 
   useEffect(() => {
     fetchStats().then(setStats).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const refreshStats = () => {
+      fetchStats().then(setStats).catch(() => {});
+    };
+
+    socket.on("gesture:new", refreshStats);
+    return () => socket.off("gesture:new", refreshStats);
   }, []);
 
   return (

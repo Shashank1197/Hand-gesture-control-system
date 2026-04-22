@@ -2,7 +2,15 @@ require("dotenv").config();
 const connectDB = require("../src/config/db");
 const GestureEvent = require("../src/models/GestureEvent");
 
-const gestures = ["Pause", "Volume Up", "Volume Down", "Cursor Move", "Click"];
+const gestures = [
+  "Pause",
+  "Volume Up",
+  "Volume Down",
+  "Brightness Up",
+  "Brightness Down",
+  "Cursor Move",
+  "Click"
+];
 
 const seed = async () => {
   await connectDB();

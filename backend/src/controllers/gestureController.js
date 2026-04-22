@@ -54,6 +54,29 @@ const fetchStats = async (req, res, next) => {
   }
 };
 
+const fetchRecentEvents = async (req, res, next) => {
+  try {
+    const limitParam = Number(req.query.limit);
+    const limit = Number.isFinite(limitParam) ? Math.max(1, Math.min(limitParam, 200)) : 50;
+    const events = await GestureEvent.find({}, { gesture: 1, confidence: 1, responseTime: 1, createdAt: 1 })
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean();
+
+    res.json(
+      events.map((event) => ({
+        id: event._id,
+        gesture: event.gesture,
+        confidence: event.confidence,
+        responseTime: event.responseTime,
+        timestamp: event.createdAt
+      }))
+    );
+  } catch (error) {
+    next(error);
+  }
+};
+
 const exportCsv = async (req, res, next) => {
   try {
     const events = await GestureEvent.find().sort({ createdAt: -1 }).limit(1000).lean();
@@ -73,5 +96,6 @@ module.exports = {
   createGestureEvent,
   fetchAnalytics,
   fetchStats,
+  fetchRecentEvents,
   exportCsv
 };

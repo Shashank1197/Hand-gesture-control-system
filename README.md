@@ -19,6 +19,8 @@ This system combines computer vision, machine learning, backend analytics APIs, 
   - Open palm -> Pause
   - Two fingers -> Volume Up
   - Fist -> Volume Down
+  - Thumb Up -> Brightness Up
+  - Thumb Down -> Brightness Down
   - Index finger -> Cursor movement
   - Pinch -> Mouse click
 - Gesture event logging (`timestamp`, `gesture`, `confidence`, `responseTime`)

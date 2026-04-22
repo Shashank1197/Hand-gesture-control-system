@@ -8,6 +8,7 @@ const api = axios.create({
 
 export const fetchStats = async () => (await api.get("/stats")).data;
 export const fetchAnalytics = async () => (await api.get("/analytics")).data;
+export const fetchRecentEvents = async (limit = 50) => (await api.get(`/events?limit=${limit}`)).data;
 export const exportAnalyticsCsv = () => `${API_BASE}/analytics/export/csv`;
 
 export default api;
