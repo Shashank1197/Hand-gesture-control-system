@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Backend",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\start-backend.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Frontend",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\start-frontend.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run AI Webcam",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\start-ai.bat",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Full System",
+      "type": "shell",
+      "command": "${workspaceFolder}\\scripts\\start-all.bat",
+      "problemMatcher": []
+    }
+  ]
+}

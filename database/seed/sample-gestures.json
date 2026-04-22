@@ -1,0 +1,7 @@
+[
+  { "gesture": "Pause", "confidence": 0.91, "responseTime": 58 },
+  { "gesture": "Volume Up", "confidence": 0.89, "responseTime": 64 },
+  { "gesture": "Volume Down", "confidence": 0.9, "responseTime": 61 },
+  { "gesture": "Cursor Move", "confidence": 0.87, "responseTime": 72 },
+  { "gesture": "Click", "confidence": 0.93, "responseTime": 47 }
+]

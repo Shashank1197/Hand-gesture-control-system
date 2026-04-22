@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+backend/.env
+frontend/.env
+ai-module/.env
+ai-module/models/*.pkl
+ai-module/data/*.npz
+dist/
+coverage/
