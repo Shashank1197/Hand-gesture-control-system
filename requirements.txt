@@ -6,3 +6,5 @@ pyautogui
 flask
 python-socketio
 requests
+tensorflow
+extra-keras-datasets

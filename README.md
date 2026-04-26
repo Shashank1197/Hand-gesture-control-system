@@ -84,10 +84,16 @@ Frontend runs at `http://localhost:3000`.
 ```bash
 cd ai-module
 pip install -r ../requirements.txt
-python gesture_detection.py
+python main.py
 ```
 
-Press `q` to quit webcam loop.
+Keys while webcam window is running:
+
+- `A` -> Air-Writing mode ON
+- `G` -> Gesture control mode ON
+- `ESC` -> Exit
+
+`python gesture_detection.py` is still supported as a backward-compatible launcher.
 
 ## One-Click Run in VS Code
 
@@ -151,6 +157,51 @@ python train_model.py --dataset data/gesture_dataset.npz --output models/gesture
 ```
 
 `gesture_detection.py` auto-loads the model if available.
+
+### Train Air-Writing CNN Model
+
+```bash
+cd ai-module
+python train_airwrite_model.py --output models/airwrite_model.h5 --epochs 4
+```
+
+If `models/airwrite_model.h5` does not exist, it is also auto-trained on first Air-Writing recognition attempt.
+
+## Air-Writing Recognition Mode
+
+This project now includes a full Air-Writing mode on top of gesture control.
+
+- **Mode switch**
+  - Gesture mode: default
+  - Air-Writing mode: press `A`
+  - Back to gesture mode: press `G`
+- **Drawing**
+  - Use **index finger gesture** (single-finger point) to draw trajectory
+  - Drawing uses fingertip landmark **ID 8**
+  - Trajectory is smoothed with a moving-average filter
+- **Recognition trigger**
+  - Make a **fist** to finalize drawing and run recognition
+  - Recognized character is printed in terminal and auto-typed via `pyautogui.write()`
+- **Canvas clear**
+  - Hold **open palm** for ~1 second to clear the Air-Writing canvas
+
+### New AI Module Files
+
+- `ai-module/main.py` - unified entry point with mode switching
+- `ai-module/hand_tracking.py` - MediaPipe hand tracking wrapper
+- `ai-module/gesture_controller.py` - existing gesture-control pipeline extraction
+- `ai-module/airwrite_mode.py` - Air-Writing interaction/state logic
+- `ai-module/airwrite_recognizer.py` - preprocessing + inference pipeline
+- `ai-module/airwrite_model.py` - CNN training/loading/prediction
+- `ai-module/train_airwrite_model.py` - explicit model training script
+- `ai-module/test_airwrite_model.py` - quick prediction test script
+
+### Air-Writing Quick Test
+
+```bash
+cd ai-module
+python test_airwrite_model.py --char 8 --model models/airwrite_model.h5
+```
 
 ## API Endpoints
 
