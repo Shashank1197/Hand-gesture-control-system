@@ -1,11 +1,14 @@
-node_modules/
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.pyc
-.env
-backend/.env
-frontend/.env
-ai-module/.env
-ai-module/models/*.pkl
-ai-module/data/*.npz
-dist/
-coverage/
+
+# TensorFlow model files
+*.h5
+*.pb
+*.tflite
